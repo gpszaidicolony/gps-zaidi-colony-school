@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPS Zaidi Colony School | Lahore</title>
+<style>
+:root{--g:#174c3b;--gold:#e9b949;--bg:#f4f8f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#24352e}
+header{background:var(--g);color:white;padding:18px 6%;
+display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+button,.btn{background:var(--gold);border:0;padding:12px 18px;
+border-radius:6px;font-weight:bold;cursor:pointer;color:#173d2e}
+.hero{text-align:center;background:linear-gradient(120deg,#174c3b,#347b58);
+color:white;padding:75px 20px}
+.hero h1{font-size:38px}
+.container{max-width:950px;margin:auto;padding:45px 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card,form{background:white;padding:22px;border-radius:12px;
+box-shadow:0 3px 14px #0000000b}
+h2,h3{color:var(--g)}
+form{max-width:720px;margin:auto}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8d0;
+border-radius:6px;font:inherit}
+textarea{min-height:85px}
+.full{grid-column:1/-1}
+.notice{background:#fff4d4;padding:12px;border-radius:6px}
+.result{margin-top:12px;overflow-wrap:anywhere}
+footer{background:#12382d;color:white;padding:30px;text-align:center}
+[dir=rtl]{direction:rtl;text-align:right}
+[dir=rtl] nav{direction:rtl}
+@media(max-width:600px){
+ .fields{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .hero h1{font-size:29px}
+}
+</style>
+</head>
+<body>
+<header>
+ <strong>🎓 GPS ZAIDI COLONY SCHOOL</strong>
+ <nav>
+  <a href="#home" data-en="Home" data-ur="ہوم">Home</a>
+  <a href="#admission" data-en="Admission" data-ur="داخلہ">Admission</a>
+  <a href="#certificate" data-en="Certificates" data-ur="سرٹیفکیٹ">Certificates</a>
+  <a href="#tracking" data-en="Track" data-ur="درخواست دیکھیں">Track</a>
+  <a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a>
+ </nav>
+ <button onclick="toggleLanguage()" id="languageButton">اردو</button>
+</header>
+
+<section class="hero" id="home">
+ <h1 data-en="Welcome to GPS Zaidi Colony School"
+ data-ur="گورنمنٹ پرائمری اسکول زیدی کالونی میں خوش آمدید">
+ Welcome to GPS Zaidi Colony School</h1>
+ <p data-en="Building a brighter future through education."
+ data-ur="تعلیم کے ذریعے روشن مستقبل کی تعمیر۔">
+ Building a brighter future through education.</p>
+ <p data-en="Admissions open for Nursery to Class 5"
+ data-ur="نرسری سے پانچویں جماعت تک داخلے جاری ہیں">
+ Admissions open for Nursery to Class 5</p>
+ <a class="btn" href="#admission">Apply for Admission</a>
+</section>
+
+<section class="container">
+ <div class="cards">
+  <div class="card"><h3>📚 Education</h3>
+  <p>Quality learning and student development.</p></div>
+  <div class="card"><h3>📝 Online Admission</h3>
+  <p>Apply online for Nursery to Class 5.</p></div>
+  <div class="card"><h3>📜 Leaving Certificate</h3>
+  <p>Request your school leaving certificate.</p></div>
+ </div>
+</section>
+
+<section class="container" id="admission">
+ <h2 style="text-align:center">Online Admission Form</h2>
+ <p style="text-align:center">نیا داخلہ فارم</p>
+ <form id="admissionForm">
+  <div class="fields">
+   <div><label>Student Name / طالب علم کا نام *</label>
+   <input name="student_name" required></div>
+   <div><label>Father Name / والد کا نام *</label>
+   <input name="father_name" required></div>
+   <div><label>Date of Birth / تاریخ پیدائش *</label>
+   <input name="dob" type="date" required></div>
+   <div><label>Gender / جنس *</label>
+   <select name="gender" required>
+    <option value="">Select</option><option>Male</option>
+    <option>Female</option></select></div>
+   <div><label>Class / جماعت *</label>
+   <select name="class" required>
+    <option value="">Select class</option>
+    <option>Nursery</option><option>Prep</option>
+    <option>Class 1</option><option>Class 2</option>
+    <option>Class 3</option><option>Class 4</option>
+    <option>Class 5</option></select></div>
+   <div><label>Parent Phone / فون نمبر *</label>
+   <input name="phone" type="tel" required></div>
+   <div><label>Email</label><input name="email" type="email"></div>
+   <div><label>Previous School</label><input name="previous_school"></div>
+   <div class="full"><label>Address / پتہ *</label>
+   <textarea name="address" required></textarea></div>
+   <div class="full"><label>Documents / دستاویزات</label>
+   <input name="documents" type="file" multiple
+   accept=".pdf,.jpg,.jpeg,.png"></div>
+  </div>
+  <p class="notice">Submitting an application does not guarantee admission. The school will review your application.</p>
+  <button type="submit">Submit Admission / درخواست جمع کریں</button>
+  <div class="result" id="admissionResult" role="status"></div>
+ </form>
+</section>
+
+<section class="container" id="certificate">
+ <h2 style="text-align:center">School Leaving Certificate</h2>
+ <p style="text-align:center">اسکول چھوڑنے کا سرٹیفکیٹ</p>
+ <form id="certificateForm">
+  <div class="fields">
+   <div><label>Student Name *</label><input name="student_name" required></div>
+   <div><label>Father Name *</label><input name="father_name" required></div>
+   <div><label>Admission / Roll Number *</label><input name="roll_number" required></div>
+   <div><label>Last Class *</label>
+    <select name="last_class" required>
+    <option value="">Select</option>
+    <option>Nursery</option><option>Prep</option>
+    <option>Class 1</option><option>Class 2</option>
+    <option>Class 3</option><option>Class 4</option>
+    <option>Class 5</option></select></div>
+   <div><label>Date of Leaving</label><input name="leaving_date" type="date"></div>
+   <div><label>Parent Phone *</label><input name="phone" required></div>
+   <div class="full"><label>Reason for Leaving *</label>
+   <textarea name="reason" required></textarea></div>
+  </div>
+  <button type="submit">Submit Certificate Request</button>
+  <div id="certificateResult" class="result" role="status"></div>
+ </form>
+</section>
+
+<section class="container" id="tracking">
+ <h2 style="text-align:center">Track Your Application</h2>
+ <p style="text-align:center">اپنی درخواست کا اسٹیٹس معلوم کریں</p>
+ <form id="trackingForm">
+  <label>Application Reference Number</label>
+  <input name="reference" required>
+  <label>Registered Phone Number</label>
+  <input name="phone" required>
+  <button type="submit">Check Status</button>
+  <div id="trackingResult" class="result" role="status"></div>
+ </form>
+</section>
+
+<section class="container" id="contact">
+ <div class="card">
+  <h2>Contact GPS Zaidi Colony School</h2>
+  <p>📍 Zaidi Colony, Lahore, Pakistan</p>
+  <p>📞 <a href="tel:+923219758562">+92 321 9758562</a></p>
+  <p>✉️ <a href="mailto:admingpszaidicolony@gmail.com">
+  admingpszaidicolony@gmail.com</a></p>
+  <p>Classes: Nursery to Class 5</p>
+ </div>
+</section>
+
+<footer>
+ <h3 style="color:white">GPS Zaidi Colony School</h3>
+ <p>Knowledge • Character • Excellence</p>
+ <p>© <span id="year"></span> All Rights Reserved</p>
+</footer>
+
+<script>
+const API="https://YOUR-RENDER-SERVICE.onrender.com";
+let language="en";
+
+function toggleLanguage(){
+ language=language==="en"?"ur":"en";
+ document.documentElement.lang=language;
+ document.body.dir=language==="ur"?"rtl":"ltr";
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=el.dataset[language];
+ });
+ document.getElementById("languageButton").textContent=
+  language==="en"?"اردو":"English";
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+async function send(formId,path,resultId,files=false){
+ document.getElementById(formId).addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  const out=document.getElementById(resultId);
+  const button=form.querySelector("button");
+  button.disabled=true;
+  out.textContent="Submitting...";
+
+  try{
+   const response=await fetch(API+path,{
+    method:"POST",
+    body:files?new FormData(form):JSON.stringify(
+     Object.fromEntries(new FormData(form))),
+    headers:files?{}:{"Content-Type":"application/json"}
+   });
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||"Submission failed");
+   out.textContent="Application received. Reference: "+data.reference;
+   form.reset();
+  }catch(error){
+   out.textContent="Service is not connected yet or submission failed. Please contact the school.";
+  }finally{button.disabled=false;}
+ });
+}
+
+send("admissionForm","/api/admissions","admissionResult",true);
+send("certificateForm","/api/certificates","certificateResult");
+
+document.getElementById("trackingForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const form=Object.fromEntries(new FormData(e.currentTarget));
+ const out=document.getElementById("trackingResult");
+ out.textContent="Checking...";
+ try{
+  const r=await fetch(API+"/api/track",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(form)
+  });
+  const data=await r.json();
+  if(!r.ok)throw new Error();
+  out.textContent="Status: "+data.status;
+ }catch{
+  out.textContent="Application not found or service unavailable.";
+ }
+});
+</script>
+</body>
+</html>
